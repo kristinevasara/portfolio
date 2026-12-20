@@ -56,6 +56,57 @@ a{color:var(--accent)}
 header.top{background:linear-gradient(120deg,var(--hero-a),var(--hero-b))}
 .tile{border-top-width:3px}
 </style>
+
+<style>
+/* dynamic layer */
+html.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+html.js .rv.in{opacity:1;transform:none}
+#prog{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:20;transition:width .1s linear}
+header.top{background-size:220% 220%;animation:drift 16s ease-in-out infinite alternate;position:relative;overflow:hidden}
+@keyframes drift{from{background-position:0% 40%}to{background-position:100% 60%}}
+header.top::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(120deg,transparent 20%,#000 90%);-webkit-mask-image:linear-gradient(120deg,transparent 20%,#000 90%);animation:grid 30s linear infinite}
+@keyframes grid{to{background-position:260px 130px}}
+header.top .wrap{position:relative}
+html.js header.top .wrap>*{opacity:0;transform:translateY(12px);animation:rise .7s ease forwards}
+header.top .wrap>*:nth-child(2){animation-delay:.08s}header.top .wrap>*:nth-child(3){animation-delay:.16s}header.top .wrap>*:nth-child(4){animation-delay:.24s}header.top .wrap>*:nth-child(5){animation-delay:.32s}header.top .wrap>*:nth-child(6){animation-delay:.4s}
+@keyframes rise{to{opacity:1;transform:none}}
+.btn{transition:transform .15s ease,background .15s ease}.btn:hover{transform:translateY(-1px)}
+nav.jump a.active{border-bottom-color:var(--accent);color:var(--accent)}
+nav.jump .wrap{align-items:center}
+#theme{margin-left:auto;font:500 12px var(--mono);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+#theme:hover{color:var(--ink);border-color:var(--accent)}
+.tile,.tier,.mini,.case{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.tile:hover,.tier:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(20,33,61,.10)}
+.mrow{transition:background .15s ease}.mrow:not(.hd):hover{background:var(--bg)}
+.tier li{transition:background .15s ease,transform .15s ease}.tier li:hover{background:var(--claude-bg);transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.stat .n{font:500 34px/1 var(--mono);color:var(--accent)}
+.stat:nth-child(2) .n{color:var(--trig-ink)}.stat:nth-child(3) .n{color:var(--human)}
+.stat .t{margin-top:6px;font-size:14px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.tab{font:500 13.5px var(--display);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;transition:all .15s ease}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.case.hide{display:none}
+.case.show{animation:rise .45s ease both}
+.pipe .step{transition:transform .25s ease,box-shadow .25s ease,opacity .25s ease;opacity:.55}
+.pipe.playing .step.on{opacity:1;transform:translateY(-3px);box-shadow:0 6px 16px rgba(20,33,61,.18)}
+.pipe.playing .step.done{opacity:1}
+.pipe:not(.playing) .step{opacity:1}
+.arrow{transition:color .25s ease}.arrow.lit{color:var(--accent)}
+.playbar{display:flex;align-items:center;gap:10px;padding:10px 20px 0;background:var(--bg)}
+.play{font:500 12px var(--mono);letter-spacing:.04em;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.play:hover{border-color:var(--accent);color:var(--accent)}
+.ba{padding:14px 20px;border-top:1px solid var(--line)}
+.ba .row{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.ba .track{background:var(--out-bg);border-radius:6px;height:18px;overflow:hidden}
+.ba .fill{height:100%;width:0;border-radius:6px;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.ba .before .fill{background:var(--human)}.ba .after .fill{background:var(--accent)}
+.ba .cap{font-size:12px;color:var(--muted);margin-top:4px}
+@media (max-width:560px){.ba .row{grid-template-columns:1fr}}
+@media print{#prog,#theme,.tabs,.playbar{display:none}.case.hide{display:block!important}html.js .rv{opacity:1!important;transform:none!important}}
+</style>
 </head>
 <body>
 
@@ -300,6 +351,65 @@ document.getElementById("copy").onclick=async()=>{
  const m=document.getElementById("copied");
  try{await navigator.clipboard.writeText(t);m.textContent="Copied"}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");m.textContent="Copied"}catch(_){m.textContent="Copy not available here"}a.remove()}
  setTimeout(()=>m.textContent="",2500)};
+</script>
+
+<script>
+(function(){
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var root=document.documentElement;
+/* progress bar */
+var pr=document.createElement("div");pr.id="prog";document.body.appendChild(pr);
+function onScroll(){var h=root.scrollHeight-innerHeight;pr.style.width=(h>0?scrollY/h*100:0)+"%"}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+/* theme toggle */
+var nav=document.querySelector("nav.jump .wrap");
+var tb=document.createElement("button");tb.id="theme";tb.type="button";tb.textContent="Light / Dark";tb.setAttribute("aria-label","Switch light or dark theme");
+tb.onclick=function(){var dark=(root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches);root.dataset.theme=dark?"light":"dark"};
+nav.appendChild(tb);
+/* stats row */
+var sum=document.querySelector("#summary .wrap");
+var st=document.createElement("div");st.className="stats";
+st.innerHTML='<div class="stat"><div class="n"><span data-count="68">0</span>+</div><div class="t">invoices processed each month by the invoice workflow</div></div><div class="stat"><div class="n">2 d <span style="font-size:20px;color:var(--muted)">to</span> 30 min</div><div class="t">monthly payment preparation (my own estimate)</div></div><div class="stat"><div class="n"><span data-count="3">0</span></div><div class="t">working systems built for real agency work</div></div>';
+sum.appendChild(st);
+/* reveal */
+root.classList.add("js");
+var rvEls=document.querySelectorAll(".tile,.stat,.mrow:not(.hd),.mini,.tier,.sec>.wrap>h2");
+rvEls.forEach(function(e,i){e.classList.add("rv");e.style.transitionDelay=(i%4)*70+"ms"});
+function count(el){var to=+el.dataset.count;if(reduce){el.textContent=to;return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-count]").forEach(count);io.unobserve(e.target)}})},{threshold:.15});
+rvEls.forEach(function(e){io.observe(e)});
+/* nav highlight */
+var links=[].slice.call(document.querySelectorAll("nav.jump a"));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))});
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(function(s){if(s)so.observe(s)});
+/* case tabs */
+var cases=[].slice.call(document.querySelectorAll(".case"));
+var names=["1  Invoices to bank file","2  Priced inquiry replies","3  Tender workspace"];
+var cw=document.querySelector("#cases .wrap");
+var tabs=document.createElement("div");tabs.className="tabs";tabs.setAttribute("role","tablist");
+var all=document.createElement("button");
+function mk(label,idx){var b=document.createElement("button");b.className="tab";b.type="button";b.setAttribute("role","tab");b.textContent=label;b.onclick=function(){show(idx)};tabs.appendChild(b);return b}
+var tabBtns=[mk("All three",-1)].concat(cases.map(function(c,i){return mk(names[i].replace("  ",". "),i)}));
+cw.insertBefore(tabs,cases[0]);
+function show(idx){tabBtns.forEach(function(b,i){b.setAttribute("aria-selected",String(i===idx+1))});
+ cases.forEach(function(c,i){var vis=idx===-1||i===idx;c.classList.toggle("hide",!vis);c.classList.remove("show");if(vis){void c.offsetWidth;c.classList.add("show")}});}
+show(0);
+document.querySelectorAll('a[href^="#c"]').forEach(function(a){a.addEventListener("click",function(){var n=+a.getAttribute("href").slice(2)-1;if(n>=0&&n<3)show(n)})});
+/* pipeline play */
+var timers=new WeakMap();
+function play(pipe){clearInterval(timers.get(pipe));var steps=[].slice.call(pipe.querySelectorAll(".step"));var arrows=[].slice.call(pipe.querySelectorAll(".arrow"));
+ pipe.classList.add("playing");var i=-1;
+ function tick(){i++;if(i>=steps.length){clearInterval(timers.get(pipe));steps.forEach(function(s){s.classList.remove("on")});setTimeout(function(){pipe.classList.remove("playing");arrows.forEach(function(a){a.classList.remove("lit")});steps.forEach(function(s){s.classList.remove("done")})},900);return}
+  steps.forEach(function(s,k){s.classList.toggle("on",k===i);s.classList.toggle("done",k<i)});arrows.forEach(function(a,k){a.classList.toggle("lit",k<i)})}
+ tick();timers.set(pipe,setInterval(tick,reduce?400:1100))}
+cases.forEach(function(c){var pipe=c.querySelector(".pipe");var bar=document.createElement("div");bar.className="playbar";var b=document.createElement("button");b.className="play";b.type="button";b.textContent="Play the workflow";b.onclick=function(){play(pipe)};bar.appendChild(b);var hint=document.createElement("span");hint.style.cssText="font-size:12px;color:var(--muted)";hint.textContent="Blue = trigger, green = Claude, amber = a person decides";bar.appendChild(hint);c.insertBefore(bar,pipe);
+ var seen=false;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen&&!c.classList.contains("hide")){seen=true;setTimeout(function(){play(pipe)},500)}})},{threshold:.4}).observe(c)});
+/* before / after bars in case 1 */
+var res=document.querySelector("#c1 .result");
+if(res){var ba=document.createElement("div");ba.className="ba";ba.innerHTML='<div class="row before"><span>Before: about 2 days</span><div class="track"><div class="fill" data-w="100"></div></div></div><div class="row after"><span>Now: about 30 min</span><div class="track"><div class="fill" data-w="4"></div></div></div><div class="cap">Illustration of the difference, not to scale. Figures are my own estimate.</div>';res.parentNode.insertBefore(ba,res);
+ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll(".fill").forEach(function(f){f.style.width=f.dataset.w+"%"});o.unobserve(e.target)}})},{threshold:.3}).observe(ba)}
+})();
 </script>
 </body>
 </html>
