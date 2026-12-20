@@ -129,7 +129,7 @@ nav.jump a{font:500 13px var(--display);color:var(--ink);text-decoration:none;pa
 nav.jump a:hover{border-bottom-color:var(--accent)}
 </style>
 <header class="top"><div class="wrap">
-  <div class="kicker">AI and process automation · Claude · Make · Power Automate</div>
+  <div class="kicker">AI and process automation · Generative AI · Agentic workflows · Claude · Make</div>
   <h1>Kristine Vasara</h1>
   <p class="lede">I build AI workflows that read, draft and prepare. People only decide.</p>
   <p class="seek">Looking for an in-house AI and process automation role, hybrid, in the Basel or Aargau region.</p>
@@ -161,8 +161,8 @@ nav.jump a:hover{border-bottom-color:var(--accent)}
 <section class="sec" id="summary"><div class="wrap">
   <h2>In 60 seconds</h2>
   <div class="three">
-    <div class="tile"><h3>What I do</h3><p>Claude-based workflows for finance, sales and public tenders. They read mail and documents, apply written rules and produce drafts and files.</p></div>
-    <div class="tile"><h3>Proof</h3><p>Three working systems built for real agency work, not demos: invoices to bank file, priced inquiry replies, and a tender workspace.</p></div>
+    <div class="tile"><h3>What I do</h3><p>Generative AI and agentic workflows with Claude for finance, sales and public tenders. AI agents read mail and documents, apply written rules, use connected tools on a schedule and produce drafts and files.</p></div>
+    <div class="tile"><h3>Proof</h3><p>Four working systems built for real agency work, not demos: invoices to bank file, priced inquiry replies, a tender workspace, and lead-to-email flows for online shops.</p></div>
     <div class="tile"><h3>Control</h3><p>Every workflow ends with a person. Drafts are reviewed, bank files are imported by hand, tenders are signed by a human.</p></div>
   </div>
 </div></section>
@@ -182,11 +182,11 @@ nav.jump a:hover{border-bottom-color:var(--accent)}
   <h2>What employers ask for, and where it is shown</h2>
   <div class="matrix">
     <div class="mrow hd"><div>Requirement in current postings</div><div>Evidence in this portfolio</div></div>
-    <div class="mrow"><div class="q">A real automation that others use, not a demo</div><div class="e">Cases <a href="#c1">1</a>, <a href="#c2">2</a> and <a href="#c3">3</a> were built for live agency work.</div></div>
+    <div class="mrow"><div class="q">A real automation that others use, not a demo</div><div class="e">Cases <a href="#c1">1</a> to <a href="#c4">4</a> were built for live agency work.</div></div>
     <div class="mrow"><div class="q">LLMs inside business processes, with guardrails</div><div class="e">Written rules (price list, templates, house rules) steer the model, and a person approves every output that leaves the building.</div></div>
-    <div class="mrow"><div class="q">Workflow tools such as Make, n8n, Zapier, Power Automate</div><div class="e">Make is part of the tender workspace (<a href="#c3">case 3</a>). Two Power Automate flows are shown under <a href="#more">more work</a>.</div></div>
+    <div class="mrow"><div class="q">Workflow tools such as Make, n8n, Zapier, Power Automate</div><div class="e">Make is part of the tender workspace (<a href="#c3">case 3</a>) and runs the lead flows in <a href="#c4">case 4</a>. Two Power Automate flows are shown under <a href="#more">more work</a>.</div></div>
     <div class="mrow"><div class="q">Requirements worked out with the specialist teams</div><div class="e">The tender workspace is shaped around each specialist role and the agency's agreed tender steps.</div></div>
-    <div class="mrow"><div class="q">Integrations across mail, calendar, documents and task tools</div><div class="e">Gmail, Google Drive, Calendar and ClickUp in the team desk and the funnel.</div></div>
+    <div class="mrow"><div class="q">Integrations across mail, calendar, documents and task tools</div><div class="e">Gmail, Google Drive, Calendar and ClickUp in the team desk and the funnel, Meta Lead Ads and MailerLite in case 4.</div></div>
     <div class="mrow"><div class="q">Multilingual material</div><div class="e">Tender documents in Latvian, Estonian and Lithuanian, work in English and German.</div></div>
   </div>
   <p class="note">Based on current automation and AI specialist postings in Switzerland and Germany.</p>
@@ -280,7 +280,26 @@ nav.jump a:hover{border-bottom-color:var(--accent)}
     <div class="tools"><span class="l">Tools</span><span class="pill">Claude</span><span class="pill">Claude in Chrome</span><span class="pill">Make</span><span class="pill">Image generation model</span><span class="pill">Google Drive</span></div>
   </article>
 
-  <div class="legend" aria-label="Pipeline legend"><span class="l1">Trigger</span><span class="l2">Claude step</span><span class="l3">Person decides</span><span class="l4">Output</span></div>
+
+  <article class="case" id="c4">
+    <div class="band"><span class="num">04</span><h3>Lead forms to email automation for two online shops</h3><p class="one">A sign-up in a social media ad turns into a contact in the shop's email list and a first email within moments, without anyone copying data by hand.</p></div>
+    <ol class="pipe" aria-label="Workflow steps">
+      <li class="step trig"><small>Trigger</small>Person fills in a Meta lead form</li><li class="arrow" aria-hidden="true">→</li>
+      <li class="step claude"><small>Make</small>Receives the lead, adds it to the right list</li><li class="arrow" aria-hidden="true">→</li>
+      <li class="step out"><small>Output</small>Confirmation email with the lead magnet, then a series of about 7 emails</li><li class="arrow" aria-hidden="true">→</li>
+      <li class="step human"><small>Person</small>Client approves the emails</li>
+    </ol>
+    <div class="grid2">
+      <div class="cell"><h4>Problem</h4><p>A lead magnet only works if it arrives while the person is still interested. Leads collected in ad forms need to reach the email platform at once, not after a manual export.</p></div>
+      <div class="cell"><h4>Solution</h4><p>A Make scenario receives every Meta Lead Ads submission and adds the contact to the right MailerLite group. MailerLite sends the confirmation email with the link to the lead magnet straight away and continues with an automated series of about seven emails that go out one after another (built for the portal's lead campaign). A Gmail step handles notices such as unsubscribes. The pattern was built first for one online shop (a gift-card giveaway) and reused for a second shop's lead campaign.</p></div>
+      <div class="cell"><h4>Where a person decides</h4><p>Every automation email goes to the client's contact for approval before it is used. Emails follow each client's written style rules: fixed footer with unsubscribe link, brand names in italics, sent from the client's own authenticated address.</p></div>
+      <div class="cell"><h4>Design trade-off</h4><p>One proven scenario pattern reused instead of a new build for each shop. One of the two email accounts runs on the older MailerLite API, so that integration had to be built differently from the other.</p></div>
+    </div>
+    <div class="result"><span class="big">276 leads</span><span class="txt"><b>Result.</b> One lead campaign brought 276 new contacts into the shop's email database through this automated sign-up flow. The campaigns have ended and the scenarios are paused.</span></div>
+    <div class="tools"><span class="l">Tools</span><span class="pill">Make</span><span class="pill">Meta Lead Ads</span><span class="pill">MailerLite</span><span class="pill">Gmail</span></div>
+  </article>
+
+  <div class="legend" aria-label="Pipeline legend"><span class="l1">Trigger</span><span class="l2">Claude or automation step</span><span class="l3">Person decides</span><span class="l4">Output</span></div>
 </div></section>
 
 <style>
@@ -318,7 +337,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:18px 0 44px;colo
 <section class="sec" id="skills"><div class="wrap">
   <h2>Skills</h2>
   <div class="tiers">
-    <div class="tier"><h3>Daily use</h3><ul><li>Claude (Cowork, scheduled tasks, skills)</li><li>Gmail, Drive, Calendar automation</li><li>Make</li><li>Written rules and templates for AI</li></ul></div>
+    <div class="tier"><h3>Daily use</h3><ul><li>Generative AI and agentic workflows with Claude (agents, scheduled tasks, skills)</li><li>Prompt and rule design, guardrails, human approval steps</li><li>Gmail, Drive, Calendar automation</li><li>Make</li><li>Written rules and templates for AI agents</li></ul></div>
     <div class="tier"><h3>Working knowledge</h3><ul><li>Power Automate</li><li>ClickUp</li><li>Mailchimp</li><li>MailerLite</li></ul></div>
     <div class="tier"><h3>Next</h3><ul><li>Microsoft PL-900</li><li>Claude certification (Partner Network application for Marketing Angels submitted)</li></ul></div>
   </div>
@@ -347,7 +366,7 @@ P.forEach((p,i)=>{const d=document.createElement("article");d.className="mini";d
  d.innerHTML=`<button aria-expanded="false" aria-controls="m${i}"><span><h3>${esc(p.t)}</h3><span class="sum" style="display:block">${esc(p.s)}</span></span><span class="chev" aria-hidden="true">›</span></button><div class="more" id="m${i}"><div><h4>Problem</h4><p>${esc(p.a)}</p></div><div><h4>What I built</h4><p>${esc(p.b)}</p></div><div><h4>Note</h4><p>${esc(p.c)}</p></div></div>`;
  const b=d.querySelector("button");b.onclick=()=>{const o=d.dataset.open!=="true";d.dataset.open=o;b.setAttribute("aria-expanded",o)};list.appendChild(d)});
 document.getElementById("copy").onclick=async()=>{
- const t="Kristine Vasara, AI and process automation. I build Claude-based workflows that read, draft and prepare, with a person approving every result. Built for real agency work: invoices to bank payment files and accountant packages (more than 68 invoices a month, about 2 days of work cut to about 30 minutes), priced inquiry replies as Gmail drafts, and a tender workspace for public procurement. Looking for an in-house AI and process automation role, hybrid, Basel or Aargau.";
+ const t="Kristine Vasara, AI and process automation. I build generative AI and agentic workflows with Claude: AI agents that read, draft and prepare through connected tools, with written rules, guardrails and a person approving every result. Built for real agency work: invoices to bank payment files and accountant packages (more than 68 invoices a month, about 2 days of work cut to about 30 minutes), priced inquiry replies as Gmail drafts, a tender workspace for public procurement, and lead-to-email flows for two online shops (Meta Lead Ads, Make, MailerLite). Looking for an in-house AI and process automation role, hybrid, Basel or Aargau.";
  const m=document.getElementById("copied");
  try{await navigator.clipboard.writeText(t);m.textContent="Copied"}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");m.textContent="Copied"}catch(_){m.textContent="Copy not available here"}a.remove()}
  setTimeout(()=>m.textContent="",2500)};
@@ -369,7 +388,7 @@ nav.appendChild(tb);
 /* stats row */
 var sum=document.querySelector("#summary .wrap");
 var st=document.createElement("div");st.className="stats";
-st.innerHTML='<div class="stat"><div class="n"><span data-count="68">0</span>+</div><div class="t">invoices processed each month by the invoice workflow</div></div><div class="stat"><div class="n">2 d <span style="font-size:20px;color:var(--muted)">to</span> 30 min</div><div class="t">monthly payment preparation (my own estimate)</div></div><div class="stat"><div class="n"><span data-count="3">0</span></div><div class="t">working systems built for real agency work</div></div>';
+st.innerHTML='<div class="stat"><div class="n"><span data-count="68">0</span>+</div><div class="t">invoices processed each month by the invoice workflow</div></div><div class="stat"><div class="n">2 d <span style="font-size:20px;color:var(--muted)">to</span> 30 min</div><div class="t">monthly payment preparation (my own estimate)</div></div><div class="stat"><div class="n"><span data-count="4">0</span></div><div class="t">working systems built for real agency work</div></div>';
 sum.appendChild(st);
 /* reveal */
 root.classList.add("js");
@@ -385,17 +404,17 @@ var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 secs.forEach(function(s){if(s)so.observe(s)});
 /* case tabs */
 var cases=[].slice.call(document.querySelectorAll(".case"));
-var names=["1  Invoices to bank file","2  Priced inquiry replies","3  Tender workspace"];
+var names=["1  Invoices to bank file","2  Priced inquiry replies","3  Tender workspace","4  Lead flows for online shops"];
 var cw=document.querySelector("#cases .wrap");
 var tabs=document.createElement("div");tabs.className="tabs";tabs.setAttribute("role","tablist");
 var all=document.createElement("button");
 function mk(label,idx){var b=document.createElement("button");b.className="tab";b.type="button";b.setAttribute("role","tab");b.textContent=label;b.onclick=function(){show(idx)};tabs.appendChild(b);return b}
-var tabBtns=[mk("All three",-1)].concat(cases.map(function(c,i){return mk(names[i].replace("  ",". "),i)}));
+var tabBtns=[mk("All four",-1)].concat(cases.map(function(c,i){return mk(names[i].replace("  ",". "),i)}));
 cw.insertBefore(tabs,cases[0]);
 function show(idx){tabBtns.forEach(function(b,i){b.setAttribute("aria-selected",String(i===idx+1))});
  cases.forEach(function(c,i){var vis=idx===-1||i===idx;c.classList.toggle("hide",!vis);c.classList.remove("show");if(vis){void c.offsetWidth;c.classList.add("show")}});}
 show(0);
-document.querySelectorAll('a[href^="#c"]').forEach(function(a){a.addEventListener("click",function(){var n=+a.getAttribute("href").slice(2)-1;if(n>=0&&n<3)show(n)})});
+document.querySelectorAll('a[href^="#c"]').forEach(function(a){a.addEventListener("click",function(){var n=+a.getAttribute("href").slice(2)-1;if(n>=0&&n<4)show(n)})});
 /* pipeline play */
 var timers=new WeakMap();
 function play(pipe){clearInterval(timers.get(pipe));var steps=[].slice.call(pipe.querySelectorAll(".step"));var arrows=[].slice.call(pipe.querySelectorAll(".arrow"));
@@ -403,7 +422,7 @@ function play(pipe){clearInterval(timers.get(pipe));var steps=[].slice.call(pipe
  function tick(){i++;if(i>=steps.length){clearInterval(timers.get(pipe));steps.forEach(function(s){s.classList.remove("on")});setTimeout(function(){pipe.classList.remove("playing");arrows.forEach(function(a){a.classList.remove("lit")});steps.forEach(function(s){s.classList.remove("done")})},900);return}
   steps.forEach(function(s,k){s.classList.toggle("on",k===i);s.classList.toggle("done",k<i)});arrows.forEach(function(a,k){a.classList.toggle("lit",k<i)})}
  tick();timers.set(pipe,setInterval(tick,reduce?400:1100))}
-cases.forEach(function(c){var pipe=c.querySelector(".pipe");var bar=document.createElement("div");bar.className="playbar";var b=document.createElement("button");b.className="play";b.type="button";b.textContent="Play the workflow";b.onclick=function(){play(pipe)};bar.appendChild(b);var hint=document.createElement("span");hint.style.cssText="font-size:12px;color:var(--muted)";hint.textContent="Blue = trigger, green = Claude, amber = a person decides";bar.appendChild(hint);c.insertBefore(bar,pipe);
+cases.forEach(function(c){var pipe=c.querySelector(".pipe");var bar=document.createElement("div");bar.className="playbar";var b=document.createElement("button");b.className="play";b.type="button";b.textContent="Play the workflow";b.onclick=function(){play(pipe)};bar.appendChild(b);var hint=document.createElement("span");hint.style.cssText="font-size:12px;color:var(--muted)";hint.textContent="Blue = trigger, green = Claude or automation, amber = a person decides";bar.appendChild(hint);c.insertBefore(bar,pipe);
  var seen=false;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen&&!c.classList.contains("hide")){seen=true;setTimeout(function(){play(pipe)},500)}})},{threshold:.4}).observe(c)});
 /* before / after bars in case 1 */
 var res=document.querySelector("#c1 .result");
