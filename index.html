@@ -162,7 +162,7 @@ nav.jump a:hover{border-bottom-color:var(--accent)}
   <h2>In 60 seconds</h2>
   <div class="three">
     <div class="tile"><h3>What I do</h3><p>Generative AI and agentic workflows with Claude for finance, sales and public tenders. AI agents read mail and documents, apply written rules, use connected tools on a schedule and produce drafts and files.</p></div>
-    <div class="tile"><h3>Proof</h3><p>Four working systems built for real agency work, not demos: invoices to bank file, priced inquiry replies, a tender workspace, and lead-to-email flows for online shops.</p></div>
+    <div class="tile"><h3>Proof</h3><p>Five systems built for real agency work, not demos: invoices to bank file, priced inquiry replies, a tender workspace, lead-to-email flows for online shops, and a free audit request flow (tested, launching January 2027).</p></div>
     <div class="tile"><h3>Control</h3><p>Every workflow ends with a person. Drafts are reviewed, bank files are imported by hand, tenders are signed by a human.</p></div>
   </div>
 </div></section>
@@ -182,11 +182,11 @@ nav.jump a:hover{border-bottom-color:var(--accent)}
   <h2>What employers ask for, and where it is shown</h2>
   <div class="matrix">
     <div class="mrow hd"><div>Requirement in current postings</div><div>Evidence in this portfolio</div></div>
-    <div class="mrow"><div class="q">A real automation that others use, not a demo</div><div class="e">Cases <a href="#c1">1</a> to <a href="#c4">4</a> were built for live agency work.</div></div>
+    <div class="mrow"><div class="q">A real automation that others use, not a demo</div><div class="e">Cases <a href="#c1">1</a> to <a href="#c4">4</a> were built for live agency work. <a href="#c5">Case 5</a> is built and tested and launches in January 2027.</div></div>
     <div class="mrow"><div class="q">LLMs inside business processes, with guardrails</div><div class="e">Written rules (price list, templates, house rules) steer the model, and a person approves every output that leaves the building.</div></div>
-    <div class="mrow"><div class="q">Workflow tools such as Make, n8n, Zapier, Power Automate</div><div class="e">Make is part of the tender workspace (<a href="#c3">case 3</a>) and runs the lead flows in <a href="#c4">case 4</a>. Two Power Automate flows are shown under <a href="#more">more work</a>.</div></div>
+    <div class="mrow"><div class="q">Workflow tools such as Make, n8n, Zapier, Power Automate</div><div class="e">Make is part of the tender workspace (<a href="#c3">case 3</a>) and runs the lead flows in <a href="#c4">case 4</a> and the audit request flow in <a href="#c5">case 5</a>. Two Power Automate flows are shown under <a href="#more">more work</a>.</div></div>
     <div class="mrow"><div class="q">Requirements worked out with the specialist teams</div><div class="e">The tender workspace is shaped around each specialist role and the agency's agreed tender steps.</div></div>
-    <div class="mrow"><div class="q">Integrations across mail, calendar, documents and task tools</div><div class="e">Gmail, Google Drive, Calendar and ClickUp in the team desk and the funnel, Meta Lead Ads and MailerLite in case 4.</div></div>
+    <div class="mrow"><div class="q">Integrations across mail, calendar, documents and task tools</div><div class="e">Gmail, Google Drive, Calendar and ClickUp in the team desk and the funnel, Meta Lead Ads and MailerLite in case 4, Mailchimp and ClickUp in case 5.</div></div>
     <div class="mrow"><div class="q">Multilingual material</div><div class="e">Tender documents in Latvian, Estonian and Lithuanian, work in English and German.</div></div>
   </div>
   <p class="note">Based on current automation and AI specialist postings in Switzerland and Germany.</p>
@@ -299,6 +299,24 @@ nav.jump a:hover{border-bottom-color:var(--accent)}
     <div class="tools"><span class="l">Tools</span><span class="pill">Make</span><span class="pill">Meta Lead Ads</span><span class="pill">MailerLite</span><span class="pill">Gmail</span></div>
   </article>
 
+  <article class="case" id="c5">
+    <div class="band"><span class="num">05</span><h3>Free audit requests: from web form to tasks, contacts and follow-up emails</h3><p class="one">A visitor applies for a free Google Ads audit on the agency's page. The workflow records the request, creates the work for the specialist and keeps the prospect informed until a meeting is booked.</p></div>
+    <ol class="pipe" aria-label="Workflow steps">
+      <li class="step trig"><small>Trigger</small>Prospect submits the audit form</li><li class="arrow" aria-hidden="true">→</li>
+      <li class="step claude"><small>Make</small>Checks consent, skips duplicates, adds the contact, creates the task</li><li class="arrow" aria-hidden="true">→</li>
+      <li class="step out"><small>Output</small>Instruction email, then timed reminders and the meeting link</li><li class="arrow" aria-hidden="true">→</li>
+      <li class="step human"><small>Person</small>Specialist runs the audit, a project manager holds the meeting</li>
+    </ol>
+    <div class="grid2">
+      <div class="cell"><h4>Problem</h4><p>A free audit only brings in clients if the prospect gets a quick, consistent answer and nothing falls between the form, the specialist and the calendar. Doing this by hand means forgotten follow-ups and double entries.</p></div>
+      <div class="cell"><h4>Solution</h4><p>Two Make scenarios. The first starts the moment the form is sent: it checks the email address and consent, looks the person up so there are no duplicates, adds the contact to the email platform and creates a ClickUp task for the audit specialist with a five step checklist. Invalid requests become a separate task for review. The second runs every weekday morning: it reads the open audit tasks, checks Gmail for a reply or a booked meeting, and sends the next email only when it is due. That is an access reminder, the meeting link once the audit is ready, and up to three reminders if the prospect has not replied. Every email is logged so nothing is sent twice, and a stop tag on the task pauses the sequence.</p></div>
+      <div class="cell"><h4>Where a person decides</h4><p>A specialist carries out the audit and a project manager leads the meeting with the prospect. The automation only prepares, tracks and reminds. Emails to prospects were switched on only after approval, and during testing they were restricted to a test address.</p></div>
+      <div class="cell"><h4>Design trade-off</h4><p>Replies are detected by reading the shared mailbox instead of a separate CRM. That keeps the setup small, but it relies on the mailbox being the one place where answers arrive.</p></div>
+    </div>
+    <div class="result"><span class="big">Ready</span><span class="txt"><b>Status.</b> Built and tested with a test address. The free audit offer launches publicly on 4 January 2027, so there are no results to report yet.</span></div>
+    <div class="tools"><span class="l">Tools</span><span class="pill">Make</span><span class="pill">Mailchimp</span><span class="pill">ClickUp</span><span class="pill">Gmail</span><span class="pill">Google Drive</span></div>
+  </article>
+
   <div class="legend" aria-label="Pipeline legend"><span class="l1">Trigger</span><span class="l2">Claude or automation step</span><span class="l3">Person decides</span><span class="l4">Output</span></div>
 </div></section>
 
@@ -404,12 +422,12 @@ var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 secs.forEach(function(s){if(s)so.observe(s)});
 /* case tabs */
 var cases=[].slice.call(document.querySelectorAll(".case"));
-var names=["1  Invoices to bank file","2  Priced inquiry replies","3  Tender workspace","4  Lead flows for online shops"];
+var names=["1  Invoices to bank file","2  Priced inquiry replies","3  Tender workspace","4  Lead flows for online shops","5  Free audit request flow"];
 var cw=document.querySelector("#cases .wrap");
 var tabs=document.createElement("div");tabs.className="tabs";tabs.setAttribute("role","tablist");
 var all=document.createElement("button");
 function mk(label,idx){var b=document.createElement("button");b.className="tab";b.type="button";b.setAttribute("role","tab");b.textContent=label;b.onclick=function(){show(idx)};tabs.appendChild(b);return b}
-var tabBtns=[mk("All four",-1)].concat(cases.map(function(c,i){return mk(names[i].replace("  ",". "),i)}));
+var tabBtns=[mk("All five",-1)].concat(cases.map(function(c,i){return mk(names[i].replace("  ",". "),i)}));
 cw.insertBefore(tabs,cases[0]);
 function show(idx){tabBtns.forEach(function(b,i){b.setAttribute("aria-selected",String(i===idx+1))});
  cases.forEach(function(c,i){var vis=idx===-1||i===idx;c.classList.toggle("hide",!vis);c.classList.remove("show");if(vis){void c.offsetWidth;c.classList.add("show")}});}
